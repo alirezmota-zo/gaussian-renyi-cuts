@@ -17,13 +17,6 @@ Checking Sampling.lean
 'GaussianLoops.joint_pgf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.crossing_pgf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.void_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Atoms.lean
-Checking PairRate.lean
-'GaussianLoops.pair_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Cost.lean
-'GaussianLoops.Layout.empty_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Layout.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Layout.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Facets.lean
 'GaussianLoops.ssa_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.ssa_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -92,11 +85,14 @@ Checking ThirdMoment.lean
 'GaussianLoops.third_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.third_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Quantum.three_eq_det' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking GaussianWire.lean
+Checking Signed.lean
+'SignedCycle.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedCycle.tripartite_eq_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedCycle.not_representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RenyiCuts.lean
+'Quantum.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Quantum.sharp_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Quantum.unique_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Quantum.spectral_void' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Layout.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Quantum.recover_entropies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Quantum.three_eq_det' depends on axioms: [propext, Classical.choice, Quot.sound]
-All 26 modules checked.
+All 24 modules checked.

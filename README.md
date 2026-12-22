@@ -1,17 +1,25 @@
-# Gaussian entanglement from the cost of sharing bits
+# Gaussian entanglement as a hypergraph cut
 
-Ali Reza Motavalli, independent researcher  
-Preprint · 22 December 2026 · v1.0.0
+**The unique role of Rényi order two**  
+Ali Reza Motavalli · Independent researcher · 22 December 2026 · Preprint v1.0.0
 
-[Preprint](gaussian_wire.pdf) · [LaTeX](gaussian_wire.tex) · [Lean project](lean/) · [Verification log](verification.txt) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25512415) · [GitHub](https://github.com/alirezmota-zo/gaussian-wire-cost)
+[Preprint](renyi_cuts.pdf) · [LaTeX source](renyi_cuts.tex) · [Lean](lean/) · [Verification](verification.txt) · [Zenodo](https://doi.org/10.5281/zenodo.25512415) · [GitHub](https://github.com/alirezmota-zo/gaussian-renyi-cuts)
 
-This preprint studies how the cost distribution of a random product of shared bits can determine the entanglement spectra of coupled oscillators. It has not been peer reviewed. The literature comparison does not establish priority.
+## Can one hypergraph represent every subsystem entropy?
 
-## Main statements
+Take a pure real Gaussian state with one oscillator per site and a positive definite wavefunction matrix with nonpositive off-diagonal entries. Each hyperedge contributes its nonnegative weight exactly once if a cut splits it. The weights must work for every cut at the chosen order. No auxiliary vertices are allowed.
 
-* Theorem 1.1 recovers a normalized Gaussian wavefunction matrix from the probabilities of zero cost and each single pair distance. The law is that of the specified random product of shared bits. One observation of cost is insufficient.
-* Theorem 1.2 identifies order two as the unique positive Rényi order admitting nonnegative ordinary hypergraph cuts for all admissible real Gaussian states. Four modes suffice to disprove universality at any other order. The weak path can depend on the order.
-* Theorem 5.1 couples the marginal distributions of the total thermal occupation across all cuts using absolute charges on individual loops. Equation (23) gives an integer-moment formula in terms of empty configurations.
+**Theorem 1.1.** The only positive Rényi order that works for every state in this class is two. Four oscillators suffice to exclude all other orders.
+
+| Order | Mechanism |
+| --- | --- |
+| Above two | One fixed path violates strong subadditivity. Its proof compares the triples (2, 2, 9) and (1, 6, 6), with equal sums and products. |
+| Below two | A weakly coupled path has negative tripartite information for sufficiently small coupling at each fixed order. The scaled limit at order one is log(256/729). |
+| Two | The total intensity of closed walks visiting exactly a given set supplies its hyperedge weight. |
+
+**Corollary 3.2.** Without the sign condition, no positive order is universal. A signed four-cycle has tripartite information log(8/9) at order two. This distinguishes the restricted cut cone from the unrestricted pure Gaussian cone in [Sun, Theorem 2](https://arxiv.org/abs/2612.03820).
+
+**Theorem 4.1.** A common ensemble of loops with independent binary step marks couples the marginal laws of total thermal occupation for every cut. Equation (22) expresses integer moments using empty-ensemble probabilities.
 
 ## Reproduce the formal check
 
@@ -22,11 +30,11 @@ cd lean
 lake update
 lake exe cache get
 lake build
-lake env lean GaussianWire.lean
+lake env lean RenyiCuts.lean
 lake env lean ../ProjectReplay.lean
 ```
 
-The final command invokes the Lean checker on each compiled project module with its imported dependencies. This second pass succeeded for all 26 modules. Its output is in `kernel-replay.txt`. The checker is part of the same Lean release.
+The final command invokes the Lean checker on each compiled project module with its imported dependencies. This second pass succeeded for all 24 modules. Its output is in `kernel-replay.txt`. The checker is part of the same Lean release.
 
 The recorded build used the pinned Lean executable directly, with prebuilt Mathlib and a fresh directory for all local modules. The file `verification.txt` records the order and the printed axiom lists. All main proofs depend only on propositional extensionality, classical choice and the quotient axiom. The sources use no proof placeholders, additional axioms or native decision shortcuts.
 
@@ -35,24 +43,15 @@ The recorded build used the pinned Lean executable directly, with prebuilt Mathl
 | `lean/QuantumLoops.lean` | The theorems `sharp_four` and `unique_order` combine positivity and both strict obstructions. |
 | `lean/Entropy.lean` | The spectral definition, `Representable`, and the determinant bridge at order two. |
 | `lean/Loops.lean`, `lean/Walks.lean`, `lean/Sampling.lean` | Convergent trace series, rooted walks, support weights, normalized joint Poisson law and crossing probabilities. |
-| `lean/Cost.lean`, `lean/Atoms.lean`, `lean/PairRate.lean` | Boundary tallies, isolation of pair events, empty probability, and the inverse formula. |
 | `lean/Secant.lean`, `lean/Concavity.lean`, `lean/Oscillators.lean` | The same four-site path for every real order above two. |
 | `lean/Below.lean`, `lean/WeakPath.lean`, `lean/Transfer.lean` | The weak-coupling limit below two, with the von Neumann case treated explicitly. |
 | `lean/ThirdMoment.lean`, `lean/Attenuation.lean` | The determinant of a scaled cut and the order-three identity. |
-| `lean/GaussianWire.lean` | Top-level imports, spectral void probability and entropies determined by cost atoms. |
+| `lean/Signed.lean`, `lean/RenyiCuts.lean` | The signed four-cycle, unrestricted obstruction and spectral void probability. |
 
-The definitions use the real roots of the characteristic polynomial of the covariance block product. The positive-definite product argument and complementary minor calculation are in the project. A cut is any injection from a finite ordinal, and each site carries one mode. The Lean cost theorem assumes the boundary incidence and arithmetic independence conditions specified by `Layout`. It treats the cost as the half-length sum with boundary multiplicities.
-
-The article supplies the physical interpretation via Gaussian normal modes and the operational interpretation via the arithmetic tensor geometry lower bound and the exact cycle conversion theorem. The Lean project does not derive these external results, build the wavefunctions or their tensor products, prove the geometric realization of the layout, or formalize the entire marked-loop theorem. See Section 6 for the scope.
+The Lean results use the Gaussian spectral entropy formula and injective enumerations of cuts. The formal proof covers the classification, both path witnesses, the signed four-cycle, the support weights, the Poisson zero-count law, the general attenuated determinant and the order-three spectral identity. The physical normal-mode identification, diagonal rescaling, minimality below four sites, cone closure, tensor rank interpretation and marked-loop argument are outside the Lean development. Section 5 details the scope.
 
 ## Independent checks
 
-Run from the folder containing the manuscript with Python 3.11 or later and NumPy installed.
+Run `python3 checks.py` with Python 3.11 or later and NumPy. The recorded run in [checks.txt](checks.txt) used Python 3.12 and NumPy 2.3.5. It tests both paths, the signed four-cycle, the 32 cuts of a five-site example, moments of orders 2 through 11 and rationally weighted loop enumeration. These finite tests supplement the proofs.
 
-```sh
-python3 checks.py
-```
-
-The run in `checks.txt` used Python 3.12 with NumPy 2.3.5. Tiny roundoff differences can vary across machines. The script evaluates all 32 cuts of a five-site example, moments of orders 2 through 11, the reconstruction and projection formulas, exact rational truncated charges on a four-site path, and high-precision sign examples on both sides of two. The script is independent of Lean.
-
-The manuscript builds with `tectonic gaussian_wire.tex`. The source is self-contained apart from standard LaTeX packages. The bibliography includes links to the relevant papers.
+Build the article with `tectonic renyi_cuts.tex`. The manuscript includes the references and an AI assistance disclosure. This preprint has not been peer reviewed. Priority remains open.

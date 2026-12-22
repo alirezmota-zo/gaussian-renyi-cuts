@@ -1,17 +1,20 @@
-32 cuts, purity / third moment / crossing mass: max error 1.11e-15
-32 cuts, integer moments 2 through 11: max error 3.55e-15
-p0 = 0.926492800835, ten recovered couplings: max error 4.09e-16
-Mean half-perimeter cost 12.330838439874, projection integral 12.330838439874
-128156 rooted walks, 16 cuts, |charge| = 1..4: max error 1.06e-15, tail bound 2.38e-14
-Weak path t=0.00001, order 0.1: I3 = -9.232315150E-2
-Weak path t=0.00001, order 0.5: I3 = -5.358983849E-6
-Weak path t=0.00001, order 1: I3 = -2.616240719E-11
-Weak path t=0.00001, order 1.5: I3 = -9.807621136E-17
-Weak path t=0.00001, order 1.99: I3 = -1.902564319E-23
-Weak path t=0.00001, order 1.99999999: I3 = -1.303555711E-29
-Weak path t=0.00001, order 2: I3 = 2.000000001E-30
-Fixed path, order 2: SSA gap = 0 (within 1e-70)
-Fixed path, order 2.00000001: SSA gap = -5.441643044E-10
-Fixed path, order 2.1: SSA gap = -5.003005109E-3
-Fixed path, order 3: SSA gap = -2.557375558E-2
-Fixed path, order 10: SSA gap = -2.291295889E-2
+Rényi order classification on four sites
+Weak path t=0.00001, order 0.1, T = -9.232315150E-2
+Weak path t=0.00001, order 0.5, T = -5.358983849E-6
+Weak path t=0.00001, order 1, T = -2.616240719E-11
+Weak path t=0.00001, order 1.5, T = -9.807621136E-17
+Weak path t=0.00001, order 1.99, T = -1.902564319E-23
+Weak path t=0.00001, order 1.99999999, T = -1.303555711E-29
+Weak path t=0.00001, order 2, T = 2.000000001E-30
+Fixed path, order 2, SSA gap = 0 (within 1e-70)
+Fixed path, order 2.00000001, SSA gap = -5.441643044E-10
+Fixed path, order 2.1, SSA gap = -5.003005109E-3
+Fixed path, order 3, SSA gap = -2.557375558E-2
+Fixed path, order 10, SSA gap = -2.291295889E-2
+Signed coupling, order 2, T = -0.117783035656, ln(8/9) = -0.117783035656
+
+Purity, cut weights, integer moments and marked loops
+32 cuts, purity / third moment / crossing mass, max error 1.11e-15
+32 cuts, integer moments 2 through 11, max error 3.55e-15
+16 cuts, moments 2 through 11 via empty discarded-loop soups, max error 1.98e-14, tail bound 2.38e-13
+128156 rooted walks, 16 cuts, |charge| = 1..4, max error 1.06e-15, tail bound 2.38e-14

@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,75,118}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Gaussian entanglement as a hypergraph cut — The unique role of R\'enyi order two},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian entanglement, hypergraph cuts, loop soup, Renyi entropy}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Pois}{Poisson}
+\title{Gaussian entanglement as a hypergraph cut\\
+The unique role of R\'enyi order two}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For which R\'enyi orders can the entropies of \emph{all} subsystems be obtained by cutting one nonnegatively weighted hypergraph on the original sites? For pure real Gaussian states whose wavefunction matrix has nonpositive off-diagonal entries, we prove that the only universal order is two.
+
+Four oscillators suffice to exclude every other positive order. Above two, a single fixed path violates strong subadditivity throughout the interval. The proof compares the triples $(2,2,9)$ and $(1,6,6)$, which have the same sum and product. Below two, a weakly coupled path has negative tripartite information. At the von Neumann order its leading coefficient is $\log(256/729)$.
+
+At order two the trace expansion of a log determinant supplies nonnegative weights on the visited sets of closed walks. A signed four-cycle shows why the sign hypothesis matters. We also give one classical coupling of the total thermal occupation laws of all cuts by marking the steps of a Poisson ensemble of loops. The order classification is verified in Lean for the Gaussian spectral entropy formula.
+\end{abstract}
+\noindent\textbf{Keywords:} Gaussian entanglement, R\'enyi entropy, hypergraph cuts, strong subadditivity, tripartite information, Markov loops.\\
+\textbf{MSC 2020:} 81P45, 81P40, 05C65, 60G55, 15B48.
+
+\section{The classification}\label{sec:main}
+A hyperedge shared by several sites contributes its weight once whenever a cut separates its vertices. The question is whether one assignment of nonnegative weights recovers the quantum entropy across \emph{every} cut. Allowing the weights to depend on the cut would remove the constraint that makes the question interesting.
+
+Let $V=\{0,\ldots,d-1\}$ index one oscillator per site. Consider pure Gaussian wavefunctions proportional to $\exp(-x^\top Kx/2)$ with real positive definite $K$ and
+\begin{equation}\label{eq:sign}
+                    K_{ij}\le0\qquad(i\ne j).
+\end{equation}
+For $A\subseteq V$, set $B=V\setminus A$, let $\rho_A$ denote the reduced density operator and use natural logarithms for $S_\alpha(A)=(1-\alpha)^{-1}\log\tr\rho_A^\alpha$, extended continuously at one. A hypergraph cut function on $V$ has the form
+\begin{equation}\label{eq:cut}
+ H(A)=\sum_{R\subseteq V}\lambda_R\delta_R(A),\qquad
+ \delta_R(A)=\ind\{R\cap A\ne\varnothing,\ R\cap B\ne\varnothing\},
+ \qquad \lambda_R\ge0 .
+\end{equation}
+All vertices are physical sites. There are no auxiliary vertices over which to minimize. This distinction matters when comparing with hypergraph min-cuts \cite{WW}.
+
+\begin{theorem}[The unique order]\label{thm:order}
+Fix a real $\alpha>0$. The following are equivalent.
+\begin{enumerate}
+\item Every state satisfying \eqref{eq:sign} on any finite set of sites has $S_\alpha$ of the form \eqref{eq:cut}.
+\item Every such state on four sites has $S_\alpha$ of the form \eqref{eq:cut}.
+\item $\alpha=2$.
+\end{enumerate}
+\end{theorem}
+
+The quantifier is over states. A particular state may have a cut representation at many orders. Above two a single state excludes the whole interval. Below two the coupling may depend on the order. Both counterexamples have tridiagonal $K$ with unit diagonal. Section~\ref{sec:four} proves the two obstructions. Section~\ref{sec:loop} gives the common positive representation at two and identifies the closed cone it generates. Section~\ref{sec:marked} shows what one can still represent at other orders by keeping more information about each walk.
+
+\paragraph{Relation to the pure Gaussian cone.}
+Sun \cite[Theorem 2]{Sun} characterizes the closed cone of pure bosonic Gaussian R\'enyi-2 vectors using complement symmetry and the inequalities valid for classical Gaussian vectors. That theorem permits arbitrary mode blocks and does not impose \eqref{eq:sign}. The determinant formula in \cite[Lemma 2]{Sun} is an input here. We ask for a nonnegative hypergraph representation in a restricted class and vary the R\'enyi order. The cones already differ on four single-mode sites, as shown in Section~\ref{sec:loop}.
+
+\subsection{Normalization and spectral formula}
+Diagonal rescaling $K\mapsto DKD$ with $D_{ii}=K_{ii}^{-1/2}$ is a product of local unitary coordinate dilations. It preserves all reduced spectra. We may therefore take $K=I-P$ with $P$ real symmetric, entrywise nonnegative and of zero diagonal. Since $I-P>0$, Perron--Frobenius gives spectral radius less than one. We call any symmetric entrywise nonnegative $P$ with this spectral bound admissible, allowing nonzero diagonal in the general construction. Equivalently, both $I-P$ and $I+P$ are positive definite and $P$ is entrywise nonnegative.
+
+The normalized state is
+\begin{equation}\label{eq:state}
+ \psi_K(x)=\left(\frac{\det K}{\pi^d}\right)^{1/4}
+   \exp(-x^\top Kx/2).
+\end{equation}
+It is the ground state of $(p^\top p+x^\top K^2x)/2$ with $\hbar=1$. A path below specifies the sparsity of $K$, which need not be the sparsity of the potential $K^2$.
+
+Write $K_A$ for a principal block and $B=V\setminus A$. In units where the vacuum covariance is the identity, the position and momentum covariance blocks are $K^{-1}$ and $K$. Define
+\begin{equation}\label{eq:modes}
+ \{y_j\}_{j=1}^{|A|}=\spec\big((K^{-1})_A K_A\big),\qquad
+ n_j=\frac{\sqrt{y_j}-1}{2},\qquad r_j=\frac{n_j}{1+n_j}.
+\end{equation}
+Indeed, squaring the covariance times the symplectic form gives the two block products with a minus sign. If $S=K_A-K_{AB}K_B^{-1}K_{BA}$ is the Schur complement, then $(K^{-1})_A=S^{-1}$ and $K_A\ge S>0$. Thus $S^{-1}K_A$ is similar to a positive matrix bounded below by $I$ and $y_j\ge1$.
+
+The Gaussian normal-mode theorem \cite{PE,Rubboli} gives independent geometric occupations with probabilities $(1-r_j)r_j^k$, $k\ge0$. Their products give the reduced spectrum, counting multiplicities. In particular
+\begin{align}
+ S_\alpha(A)&=\sum_j f_\alpha(y_j),\qquad f_\alpha(y)=g_\alpha((\sqrt y-1)/2),\label{eq:entropy}\\
+ g_\alpha(n)&=
+ \begin{cases}
+ \log((1+n)^\alpha-n^\alpha)/(\alpha-1),&\alpha\ne1,\\
+ (1+n)\log(1+n)-n\log n,&\alpha=1,
+ \end{cases}\nonumber
+\end{align}
+where $0\log0=0$. At order two $f_2(y)=\tfrac12\log y$. Jacobi's complementary minor identity immediately gives \cite[Lemma 2]{Sun}
+\begin{equation}\label{eq:purity}
+ \tr\rho_A^2=\exp(-S_2(A))=
+ \sqrt{\frac{\det K}{\det K_A\det K_B}}.
+\end{equation}
+We take empty determinants to be one.
+
+\section{Four oscillators single out order two}\label{sec:four}
+Write $01$ for $\{0,1\}$ and similarly for other sets. For any cut profile $H(A)=\sum_R\lambda_R\delta_R(A)$ on $V=\{0,1,2,3\}$, direct evaluation on the sixteen possible supports gives
+\begin{align}
+ W(H)&=H(01)+H(02)-H(1)-H(2)
+       =2\lambda_{03}+\lambda_{013}+\lambda_{023},\label{eq:W}\\
+ T(H)&=\sum_{i=0}^3H(i)-H(01)-H(02)-H(03)=\lambda_{0123}.\label{eq:T}
+\end{align}
+Both expressions are nonnegative for nonnegative weights. For a pure state, complement symmetry makes $W$ the strong subadditivity gap for sites $0$ and $3$ conditioned on $1$, and $T$ the tripartite information of sites $0,1,2$. We use a different obstruction on each side of two.
+
+\subsection{One path works for every real order above two}
+Let $P$ be supported on the path $0$--$1$--$2$--$3$ with successive edge weights
+\[
+ \sqrt{2/3},\qquad \sqrt{1/18},\qquad \sqrt{2/3}.
+\]
+The leading minors of $K$ are $1,1/3,5/18,1/18$. Thus $K$ is positive definite, and changing signs on alternate sites conjugates $I-P$ to $I+P$. The relevant squared modes are
+\[
+\begin{array}{c|cccc}
+ A&01&02&1&2\\ \hline
+ \spec((K^{-1})_A K_A)&(1,2)&(2,9)&(6)&(6)
+\end{array}
+\]
+Indeed the diagonal of $K^{-1}$ is $(5,6,6,5)$. The block product for $01$ differs from $I$ by rank one and has determinant $2$. For $02$ its trace is $11$ and determinant $18$. This yields
+\begin{equation}\label{eq:triple}
+ W(S_\alpha)=2f_\alpha(2)+f_\alpha(9)-f_\alpha(1)-2f_\alpha(6).
+\end{equation}
+The two triples $(2,2,9)$ and $(1,6,6)$ have equal sum $13$ and equal product $36$. Product equality gives $W(S_2)=0$. At order three the gap is $\tfrac12\log(343/361)<0$. To fix its sign on the entire interval we use both equalities.
+
+\begin{lemma}\label{lem:h}
+For $\alpha>2$, the function $h(y)=yf_\alpha'(y)$ is strictly concave on $y>1$.
+\end{lemma}
+\begin{proof}
+Put $\beta=\alpha-1>1$, $s=\sqrt y$, $g(x)=\tanh(\beta\artanh x)$ and $z(s)=s g(1/s)$. Differentiating \eqref{eq:entropy} and using the exponential formula for $\tanh$ gives
+\[
+ h(y)=\frac{\alpha}{2\beta}\frac{z(s)}{1+z(s)},\qquad
+ g''(x)=\frac{2\beta(1-g(x)^2)(x-\beta g(x))}{(1-x^2)^2}.
+\]
+For $0<x<1$ one has $x<g(x)<1$, so $g''(x)<0$. At $x=1/s$,
+\[
+ z'(s)=g(x)-xg'(x)>0,\qquad z''(s)=g''(1/s)/s^3<0,
+\]
+where the first inequality follows from strict concavity and $g(0)=0$. Composition with $\sqrt y$ and then with the increasing concave function $u/(1+u)$ on $u>0$ proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:above}
+For this fixed path $W(S_\alpha)<0$ for every real $\alpha>2$.
+\end{proposition}
+\begin{proof}
+Let $ay+b$ be the secant line of $h$ through the arguments $2$ and $6$. In \eqref{eq:triple}, replacing $f_\alpha(y)$ by $F(y)=f_\alpha(y)-ay-b\log y$ leaves the gap unchanged by the two equalities of sum and product. By Lemma~\ref{lem:h}, $y F'(y)$ is negative on $(1,2)$ and $(6,9)$ and positive on $(2,6)$. By continuity at one and the mean value theorem, each of
+\[
+ F(2)-F(1),\qquad F(2)-F(6),\qquad F(9)-F(6)
+\]
+is strictly negative. Their sum is the desired gap.
+\end{proof}
+
+Camilo, Landi and Eli\"ens \cite[Sec.~IV.A]{CLE} reported numerical violations above two. The path here needs no tuning of parameters as the order varies. For $0<\alpha\le2$, the integral representation of \cite[Eqs.~(339), (342)]{Rubboli} gives strong subadditivity by the log-determinant inequality for positive Hermitian matrices. The dimension terms cancel. Thus a different test is needed below two.
+
+\subsection{Below two, a weak path and a logarithm}
+Use the same path with weights $\sqrt2\,t,t,\sqrt2\,t$, where $0<t<1/2$. Put $D=(1-4t^2)(1-t^2)$. The eigenvalues of $P$ are $\pm t,\pm2t$, so the state is admissible. Define
+\[
+ u=\frac{1-3t^2}{D},\; v=\frac{1-2t^2}{D},\;
+ w=\frac{(1-2t^2)^2}{D},\;
+ p=\frac1{1-4t^2},\quad q=\frac1{1-t^2},\quad
+ r_\pm=\frac{1-3t^2\pm2t^3}{D}.
+\]
+Here $r_\pm$ are squared modes, distinct from the thermal parameters $r_j$ of \eqref{eq:modes}. Multiplying out the blocks in \eqref{eq:modes} gives
+\[
+\begin{array}{c|ccccc}
+ A&0,3\ \text{(separately)}&1,2\ \text{(separately)}&01&02&03\\ \hline
+ \text{squared modes}&u&v&(1,w)&(p,q)&(r_+,r_-)
+\end{array}
+\]
+For example, the block $03$ has diagonal entries $u$ and off-diagonal entries $2t^3/D$. The block $02$ has trace $(2-5t^2)/D$ and determinant $1/D$. The $01$ product differs from $I$ by rank one and has determinant $w$. With $T_\alpha(t)=T(S_\alpha)$, we obtain
+\begin{equation}\label{eq:weak}
+ T_\alpha(t)=2f_\alpha(u)+2f_\alpha(v)-f_\alpha(w)-f_\alpha(p)-f_\alpha(q)
+             -f_\alpha(r_+)-f_\alpha(r_-).
+\end{equation}
+The same combination applied to $y-1$ vanishes \emph{exactly}. Indeed $r_++r_-=2u$ and $2(v-1)=(w-1)+(p-1)+(q-1)$.
+
+\begin{proposition}\label{prop:below}
+For every fixed $0<\alpha<2$,
+\begin{equation}\label{eq:limit}
+ \boxed{\displaystyle\lim_{t\downarrow0}\frac{T_\alpha(t)}{(t^2/4)^\alpha}
+ =
+ \begin{cases}
+ (4^\alpha+2-2\cdot3^\alpha)/(\alpha-1),&\alpha\ne1,\\[2pt]
+ \log(256/729),&\alpha=1
+ \end{cases}
+ \ <0.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $x=t^2/4$ and suppose $(y-1)/t^2\to c>0$. For $n=(\sqrt y-1)/2$ we have $n/x\to c$ and $n+n^2=(y-1)/4$. If $\alpha\ne1$, factor $(1+n)^\alpha$ out of the logarithm in \eqref{eq:entropy}. Since $\log(1+n)=n+O(n^2)$ and $n^2=o(x^\alpha)$,
+\[
+ \frac{f_\alpha(y)-\dfrac{\alpha}{\alpha-1}\dfrac{y-1}{4}}{x^\alpha}
+ \ \longrightarrow\ -\frac{c^\alpha}{\alpha-1}.
+\]
+For $\alpha=1$, expanding $(1+n)\log(1+n)$ gives instead
+\[
+ \frac{f_1(y)-(1-\log x)(y-1)/4}{x}
+ \ \longrightarrow\ -c\log c,
+\]
+since $n^2|\log x|=o(x)$. The subtracted terms cancel exactly in \eqref{eq:weak}. The limiting values of $c$ in the order $u,v,w,p,q,r_+,r_-$ are
+\[
+                    2,\quad 3,\quad 1,\quad 4,\quad 1,\quad 2,\quad 2.
+\]
+Substitution proves the limit, including $4\log4-6\log3$ at one.
+
+Finally $H(a)=(4/3)^a+2(1/3)^a$ is strictly convex and $H(1)=H(2)=2$. Hence $H(a)>2$ for $0<a<1$ and $H(a)<2$ for $1<a<2$. This gives the strict sign after division by $a-1$. At one the sign follows from $256<729$.
+\end{proof}
+
+For each fixed order below two, sufficiently small positive $t$ therefore contradicts \eqref{eq:T}. The size of $t$ can depend on the order. Together with Proposition~\ref{prop:above} this proves the implication (2) $\Rightarrow$ (3) of Theorem~\ref{thm:order}.
+
+\paragraph{Why four sites appear.}
+For a pure three-site state any symmetric cut profile is determined by the three single-site values $h_i$. The pair weights $(h_i+h_j-h_k)/2$ suffice whenever these numbers are nonnegative. This is exactly subadditivity on the complementary pair, which holds for bosonic Gaussian R\'enyi entropies at all positive orders \cite{CLE}. The two-site case reduces to a single nonnegative weight. Thus four is the first possible size for either obstruction.
+
+\section{The positive representation and its boundary}\label{sec:loop}
+For every ordered closed walk $\gamma=(i_1,\ldots,i_k)$ with $i_{k+1}=i_1$ put
+\begin{equation}\label{eq:weight}
+ m_\gamma=\frac{1}{2k}\prod_{a=1}^k P_{i_ai_{a+1}},\qquad k\ge1 .
+\end{equation}
+We sum over ordered tuples, including those with repetitions. Let $R(\gamma)$ be the set of sites visited. Entrywise nonnegativity of $P$ is used here to make every $m_\gamma$ nonnegative.
+
+For $U\subseteq V$, summing the walk weights confined to $U$ gives
+\begin{equation}\label{eq:confined}
+ M(U)=\sum_{R(\gamma)\subseteq U}m_\gamma
+     =\frac12\sum_{k\ge1}\frac{\tr(P_U^k)}k
+     =-\frac12\log\det K_U.
+\end{equation}
+The first equality after the definition expands the trace. The second follows by summing the scalar logarithmic series on each eigenvalue, all of absolute value below one by interlacing. In particular $M(V)$ is finite.
+
+Set $\lambda_R=\sum_{R(\gamma)=R}m_\gamma$. The total mass of walks crossing $A$ is
+\begin{equation}\label{eq:cross}
+ \sum_R\lambda_R\delta_R(A)=M(V)-M(A)-M(B)
+ =\frac12\log\frac{\det K_A\det K_B}{\det K}=S_2(A).
+\end{equation}
+Thus a single family of nonnegative weights works simultaneously for all cuts. This proves (3) $\Rightarrow$ (1). Restriction to four sites gives (1) $\Rightarrow$ (2), completing the proof of Theorem~\ref{thm:order}.
+
+\paragraph{Probability interpretation.}
+Take an independent Poisson number of copies of each $\gamma$ with mean $m_\gamma$. There are almost surely finitely many occurrences. For each occurrence on $R$ of size at least two, form a binary diagonal tensor $D_R=\bigotimes_{i\in R}e_0+\bigotimes_{i\in R}e_1$. Take their tensor product $Y$, grouping indices at each site. Each factor crossing $A$ doubles the rank of the associated matrix flattening, and the empty product has rank one. The crossing count has a Poisson law with mean \eqref{eq:cross}. Thus
+\begin{equation}\label{eq:rank}
+ \log_2\rank_A Y\sim\Pois(S_2(A)),\qquad
+ \tr\rho_A^2=\PP(\rank_A Y=1).
+\end{equation}
+The natural-log normalization of the mean makes the zero-count probability exactly the purity. These are simultaneous marginals of a common sample and can be strongly correlated.
+
+\begin{corollary}[The closed cone]\label{cor:cone}
+For fixed $V$, the closed convex cone generated by the $S_2$ vectors of states satisfying \eqref{eq:sign} is exactly the cone generated by the $\delta_R$.
+\end{corollary}
+\begin{proof}
+The cut cone is finitely generated and closed. For the reverse inclusion let $r=|R|\ge2$ and set $P_R=t(\ind\ind^\top-I)/(r-1)$, zero elsewhere, with $0<t<1$. As $t\uparrow1$, one eigenvalue of $K_R$ tends to zero as $1-t$. All proper principal blocks on $R$ stay positive definite. On a split cut both principal determinants stay bounded away from zero, and on an unsplit cut $S_2=0$. Divide \eqref{eq:cross} by $-\tfrac12\log(1-t)$ to obtain $\delta_R$ in the limit.
+\end{proof}
+
+\paragraph{Relation to earlier results.}
+Le Jan and Lemaire \cite[Lemma 2.4]{LJL} give the no-crossing determinant for any partition. For zero diagonal, the killed-walk convention is obtained by conjugating $P$ to a substochastic matrix using the positive vector $K^{-1}\ind$, which preserves every closed-walk product. Combining their bipartition formula with \cite[Lemma 2]{Sun} already yields the purity probability. The principal-minor inequalities of Fallat, Hall and Johnson \cite{FHJ} also imply the nonnegativity of the M\"obius coefficients of $M$ on supports of size at least two. Maghrebi \cite{Mag} used closed polymers for second R\'enyi information in free fields. We use these connections as starting points. The restrictions on $P$ are essential to the positive walk measure.
+
+\begin{corollary}[Unrestricted states]\label{cor:signed}
+No positive order works universally for unrestricted pure Gaussian states, even with one mode at each of four sites.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:order} only order two could work. Take a four-cycle with one negative edge. In the order $0,1,2,3$ put
+\[
+ P=\begin{pmatrix}0&C\\ C^\top&0\end{pmatrix},\qquad
+ C=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Here $P^2=I/2$, so $I\pm P>0$ and $K^{-1}=2(I+P)$. This gives a pure Gaussian state outside \eqref{eq:sign}. All four singleton squared modes equal $2$. The pair $01$ has squared modes $(2,2)$ while $02$ and $03$ both have $(3/2,3/2)$. Hence
+\begin{equation}\label{eq:signed}
+ T(S_2)=\log2-2\log(3/2)=\log(8/9)<0.
+\end{equation}
+Equation~\eqref{eq:T} rules out a nonnegative cut representation. This vector belongs to Sun's cone but lies outside the cone of Corollary~\ref{cor:cone}.
+\end{proof}
+
+\section{Step marks and the entire occupation law}\label{sec:marked}
+Return to an admissible $P$, so the walk weights are nonnegative. Give every occurrence of every step an independent fair bit $b_a$, sampled once for all cuts. Define the integer
+\[
+ Q_A(\gamma)=\sum_{a=1}^k b_a\big(\ind_A(i_a)-\ind_A(i_{a+1})\big)
+\]
+and write $\mu$ for the intensity \eqref{eq:weight} extended by the fair marking distribution. The absolute value below is taken \emph{before} adding different loops.
+
+\begin{theorem}[Absolute charges]\label{thm:charge}
+For every cut $A$ and positive integer $m$, with $r_j$ as in \eqref{eq:modes},
+\begin{equation}\label{eq:charge}
+ \boxed{\displaystyle m\,\mu\{\gamma:|Q_A(\gamma)|=m\}
+       =\sum_{j=1}^{|A|}r_j^m .}
+\end{equation}
+Consequently, for one realization $\mathcal L$ of the marked Poisson ensemble, the random integers $F(A)=\sum_{\gamma\in\mathcal L}|Q_A(\gamma)|$ obey
+\begin{equation}\label{eq:pgf}
+ \E z^{F(A)}=\prod_j\frac{1-r_j}{1-zr_j},\qquad 0\le z\le1.
+\end{equation}
+For $n\ge2$ an integer, take $n$ independent copies $\mathcal L_1,\ldots,\mathcal L_n$ of the marked ensemble. Then
+\begin{equation}\label{eq:replica}
+ \tr\rho_A^n=\PP\big\{Q_A(\gamma)\equiv0\pmod n
+             \ \forall\gamma\in\mathcal L_1\sqcup\cdots\sqcup\mathcal L_n\big\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $K_c$ for $K$ with entries across $A,B$ multiplied by $c$. For $|c|\le1$, $I-K_c$ has spectral radius at most that of $P$, by entrywise domination in absolute value. A closed walk crosses the cut equally often in both directions. If each direction occurs $k'$ times, its conditional characteristic function is
+\[
+ \left(\frac{1+e^{i\theta}}2\right)^{k'}
+ \left(\frac{1+e^{-i\theta}}2\right)^{k'}
+       =\cos^{2k'}(\theta/2).
+\]
+By the trace series, followed by a Schur complement with $c=\cos(\theta/2)$,
+\begin{align}
+ \int(1-\cos(\theta Q_A))\,d\mu
+ &=\frac12\log\frac{\det K_c}{\det K}\label{eq:twist}\\
+ &=\frac12\sum_j\log\big(1+(y_j-1)\sin^2(\theta/2)\big).\nonumber
+\end{align}
+Indeed the new Schur complement is $c^2S+(1-c^2)K_A$, so the ratio is $\det(c^2I+(1-c^2)S^{-1}K_A)$. Since $y_j-1=4r_j/(1-r_j)^2$, the argument of the logarithm equals $|1-r_j e^{i\theta}|^2/(1-r_j)^2$. Expanding the logarithms gives
+\[
+ \sum_{m\ge1}(1-\cos(m\theta))\frac{\sum_jr_j^m}{m}.
+\]
+This and the series obtained by grouping the left side by absolute charge are absolutely convergent, the latter because $\mu$ is finite. Orthogonality of cosines proves \eqref{eq:charge}.
+
+Independent Poisson counts at different absolute charges now give
+\[
+ \log\E z^{F(A)}
+ =\sum_{m\ge1}(z^m-1)\frac{\sum_jr_j^m}{m}
+ =\sum_j\log\frac{1-r_j}{1-zr_j}.
+\]
+For the last assertion, the probability of no forbidden charge in $n$ copies is
+\[
+ \exp\!\left(-n\sum_{m\ge1,\ n\nmid m}\frac{\sum_jr_j^m}{m}\right)
+   =\prod_j\frac{(1-r_j)^n}{1-r_j^n}.
+\]
+The product is $\tr\rho_A^n$ by the geometric occupation law.
+\end{proof}
+
+Equation~\eqref{eq:pgf} gives $F(A)$ the law of the \emph{total} occupation in the thermal modes of the reduction. Its generating function determines each nonzero $r_j$ by factorization of the reciprocal polynomial. The remaining modes have $r_j=0$ since $|A|$ is known. One classical coupling thus realizes the occupation marginals of all cuts. This says nothing about a common measurement of quantum observables on overlapping subsystems.
+
+A consequence of the coupling is that for disjoint $A,B$, almost surely
+\[
+ |F(A)-F(B)|\le F(A\cup B)\le F(A)+F(B),
+\]
+because the signed charge is additive on disjoint sets. As another check, at $n=2$ every crossing loop has odd charge with probability $1/2$, giving \eqref{eq:rank} after duplication. At $n=3$ the scalar equality $(1+n_j)^3-n_j^3=(1+3y_j)/4$ yields the particularly short identity
+\begin{equation}\label{eq:three}
+             \tr\rho_A^3=\frac{\det K}{\det K_{1/2}}.
+\end{equation}
+
+\paragraph{Integer moments from empty configurations.}
+Let $p_c(0)$ be the probability that the Poisson ensemble for $K_c$ contains no loops, including singletons, for $0\le c\le1$. Then
+\begin{equation}\label{eq:replicaempty}
+ \boxed{\displaystyle \tr\rho_A^n
+  =\prod_{\ell=1}^{n-1}\frac{p_1(0)}{p_{|\cos(\pi\ell/n)|}(0)}\,,\qquad n=2,3,\ldots .}
+\end{equation}
+Indeed $p_c(0)=\sqrt{\det K_c}$ by \eqref{eq:confined}. By \eqref{eq:twist} the ratio for $\ell$ is the product over $j$ of $(1-r_j)/|1-r_j e^{2\pi i\ell/n}|$. Multiplying and using the factorization of $1-r_j^n$ proves the claim. Thus at $n=3$ the moment is the square of the ratio of two empty-configuration probabilities, at full and half coupling across the cut.
+
+\paragraph{Relation to charge statistics.}
+Le Jan's determinant identity for weighted traversals \cite[Lemma 3.1]{LJ} gives the signed generating function in \eqref{eq:twist}. Related twisted determinants occur in \cite{CLR}. For complex bosons, Capizzi, Murciano and Calabrese \cite[Eqs.~(3.9)--(3.13)]{CMC} obtain the corresponding determinant and extract spectral data from charge statistics. Here the step marks are auxiliary random variables. Retaining the magnitude on each separate loop gives the positive intensities \eqref{eq:charge} and the simultaneous coupling. The classification in Theorem~\ref{thm:order} concerns the much more restrictive rule of counting one per split support.
+
+\section{Verification and scope}\label{sec:scope}
+The accompanying Lean development uses a single spectral definition \eqref{eq:entropy}, with cuts enumerated by injections. In particular, it derives the order-two determinant formula from that definition. The hypotheses in the order classification concern only real matrices and the order. No entropy inequalities are assumed.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.445\linewidth}p{.51\linewidth}@{}}
+\toprule
+Lean declaration & Statement checked\\
+\midrule
+\texttt{Quantum.unique\_order}\newline \texttt{Quantum.sharp\_four}
+ & The equivalence for all finite sizes and for four sites.\\[3pt]
+\texttt{Quantum.above\_two}\newline \texttt{Quantum.tripartite\_limit}
+ & The fixed strict gap and the weak-path limit, including order one.\\[3pt]
+\texttt{Quantum.spectral\_void}\newline \texttt{GaussianLoops.crossing\_pgf}
+ & The spectral zero-count probability and the crossing generating function under a normalized law.\\[3pt]
+\texttt{SignedCycle.tripartite\_eq\_log}\newline \texttt{Quantum.unrestricted}
+ & The exact signed gap in \eqref{eq:signed} and failure of universality without the sign hypothesis.\\[3pt]
+\texttt{GaussianLoops.attenuate\_product}\newline \texttt{Quantum.three\_eq\_det}
+ & The attenuated determinant product and the order-three spectral formula.\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 24 modules were checked with Lean 4.34.1 and a pinned Mathlib revision. The reported top-level dependencies are propositional extensionality, classical choice and the quotient axiom. The formal classification concerns the spectral formula for admissible $P$. The physical interpretation via Gaussian normal modes, local dilations, minimality below four sites, closure of the cone, tensor rank interpretation and the marked-loop and general integer-moment arguments are outside the formal development.
+
+Independent numerical checks cover both paths and the signed four-cycle. They also compare the integer-moment formula with normal-mode products on all 32 cuts of a five-site example for orders two through eleven, and test \eqref{eq:charge} by enumerating $128\,156$ rooted walks of length at most 22 on a four-site path.
+
+\paragraph{Status.}
+The proposed contributions are the order classification with explicit analytic witnesses and the coupling by absolute charges. Priority remains open. OpenAI Codex assisted with the research, proofs, Lean formalization, numerical checks and drafting. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}\small
+\bibitem{PE} I. Peschel and V. Eisler, Reduced density matrices and entanglement entropy in free lattice models, \arxiv{0906.1663}.
+\bibitem{Rubboli} R. Rubboli, B. Regula, M. Berta, L. Lami and M. Tomamichel, Entropic measures of quantum information, \arxiv{2611.08254}, Eqs.~(337)--(343).
+\bibitem{Sun} H. Sun, Which classical entropy inequalities hold for quantum states? A five-party counterexample and the pure Gaussian cone, \arxiv{2612.03820}.
+\bibitem{WW} M. Walter and F. Witteveen, Hypergraph min-cuts from quantum entropies, \arxiv{2002.12397}.
+\bibitem{LJL} Y. Le Jan and S. Lemaire, Markovian loop clusters on graphs, \arxiv{1211.0300}.
+\bibitem{FHJ} S. M. Fallat, H. T. Hall and C. R. Johnson, \href{https://doi.org/10.1093/qmathj/49.4.451}{Characterization of product inequalities for principal minors of $M$-matrices and inverse $M$-matrices}, \emph{Quart. J. Math.} \textbf{49} (1998), 451--458.
+\bibitem{Mag} M. F. Maghrebi, R\'enyi information from entropic effects in one higher dimension, \arxiv{1510.00018}.
+\bibitem{CLE} G. Camilo, G. T. Landi and S. Eli\"ens, On the strong subadditivity of the R\'enyi entropies for bosonic and fermionic Gaussian states, \arxiv{1810.07070}.
+\bibitem{LJ} Y. Le Jan, Markov loops, coverings and fields, \arxiv{1602.02708}.
+\bibitem{CLR} F. Camia, Y. Le Jan and T. Ram Reddy, Limit theorems for loop soup random variables, \arxiv{2002.00347}.
+\bibitem{CMC} L. Capizzi, S. Murciano and P. Calabrese, Full counting statistics and symmetry resolved entanglement for free conformal theories with interface defects, \arxiv{2302.08209}.
+\end{thebibliography}
+\end{document}
