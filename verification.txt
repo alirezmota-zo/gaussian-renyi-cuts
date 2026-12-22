@@ -1,0 +1,102 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
+Using a fresh output directory with prebuilt Mathlib and dependencies.
+Checking Loops.lean
+'GaussianLoops.hasSum_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.hasSum_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.hasSum_crossMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.exp_neg_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Walks.lean
+'GaussianLoops.crossMass_eq_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.total_edgeWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.simultaneous_cut_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.ratio_eq_exp_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sampling.lean
+'GaussianLoops.sampleMass_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.sampleMass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.joint_pgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.crossing_pgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.void_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Atoms.lean
+Checking PairRate.lean
+'GaussianLoops.pair_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cost.lean
+'GaussianLoops.Layout.empty_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Layout.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Layout.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Facets.lean
+'GaussianLoops.ssa_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.ssa_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.tripartite_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.tripartite_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.entropy₂_inequalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WeakValues.lean
+Checking WeakPath.lean
+'WeakPath.K_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakPath.P_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakPath.P_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakPath.P_spectralRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakPath.det_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakPath.K_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakPath.nontrivial_modes_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakPath.witness_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Oscillators.lean
+'Oscillators.K_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oscillators.P_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oscillators.P_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oscillators.P_spectralRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oscillators.K_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oscillators.witness_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oscillators.witness_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oscillators.log_witness_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableExamples.lean
+'Oscillators.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakPath.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Concavity.lean
+'Quantum.f_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.f_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.f_differentiableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.f_strictConcaveOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Secant.lean
+'Quantum.above_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WeakEntropy.lean
+'Quantum.mode_eq_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.mode_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.mode_one_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ResDefs.lean
+Checking Transfer.lean
+'Quantum.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerSign.lean
+'Quantum.lead_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scaling.lean
+Checking Below.lean
+'Quantum.tripartite_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.below_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Minor.lean
+'GaussianLoops.principal_inv_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.minor_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpectrumProduct.lean
+'GaussianLoops.spectral_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Entropy.lean
+'Quantum.two_eq_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuantumLoops.lean
+'Quantum.obstruction_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.obstruction_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.sharp_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.unique_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Attenuation.lean
+'GaussianLoops.attenuate_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThirdMoment.lean
+'GaussianLoops.attenuate_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.third_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.third_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.three_eq_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GaussianWire.lean
+'Quantum.sharp_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.unique_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.spectral_void' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Layout.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.recover_entropies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.three_eq_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 26 modules checked.

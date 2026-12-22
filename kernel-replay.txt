@@ -1,0 +1,27 @@
+Replaying Loops
+Replaying Walks
+Replaying Sampling
+Replaying Atoms
+Replaying PairRate
+Replaying Cost
+Replaying Facets
+Replaying WeakValues
+Replaying WeakPath
+Replaying Oscillators
+Replaying StableExamples
+Replaying Concavity
+Replaying Secant
+Replaying WeakEntropy
+Replaying ResDefs
+Replaying Transfer
+Replaying PowerSign
+Replaying Scaling
+Replaying Below
+Replaying Minor
+Replaying SpectrumProduct
+Replaying Entropy
+Replaying QuantumLoops
+Replaying Attenuation
+Replaying ThirdMoment
+Replaying GaussianWire
+All 26 modules passed LeanChecker.replayFromImports.
