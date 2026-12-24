@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite it as follows."
+title: "Gaussian entanglement as a hypergraph cut: The unique role of Rényi order two"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+version: 2.0.0
+date-released: 2026-12-24
+repository-code: "https://github.com/alirezmota-zo/gaussian-renyi-cuts"
+url: "https://github.com/alirezmota-zo/gaussian-renyi-cuts"
+keywords:
+  - Gaussian entanglement
+  - Rényi entropy
+  - signed graphs
+  - hypergraph cuts
+  - Markov loops
+preferred-citation:
+  type: unpublished
+  title: "Gaussian entanglement as a hypergraph cut: The unique role of Rényi order two"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  url: "https://github.com/alirezmota-zo/gaussian-renyi-cuts"

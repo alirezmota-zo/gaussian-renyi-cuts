@@ -29,6 +29,7 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian entanglement, hypergraph cu
 \raggedbottom
 \newcommand{\ind}{\mathbf 1}
 \DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\artanh}{artanh}
 \DeclareMathOperator{\spec}{spec}
@@ -36,7 +37,7 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian entanglement, hypergraph cu
 \title{Gaussian entanglement as a hypergraph cut\\
 The unique role of R\'enyi order two}
 \author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{22 December 2026}
+\date{}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,7 +45,7 @@ For which R\'enyi orders can the entropies of \emph{all} subsystems be obtained 
 
 Four oscillators suffice to exclude every other positive order. Above two, a single fixed path violates strong subadditivity throughout the interval. The proof compares the triples $(2,2,9)$ and $(1,6,6)$, which have the same sum and product. Below two, a weakly coupled path has negative tripartite information. At the von Neumann order its leading coefficient is $\log(256/729)$.
 
-At order two the trace expansion of a log determinant supplies nonnegative weights on the visited sets of closed walks. A signed four-cycle shows why the sign hypothesis matters. We also give one classical coupling of the total thermal occupation laws of all cuts by marking the steps of a Poisson ensemble of loops. The order classification is verified in Lean for the Gaussian spectral entropy formula.
+At order two the trace expansion of a log determinant supplies nonnegative weights on visited sets of closed walks. We classify the signed graphs for which this cut representation is universal over edge magnitudes: each component must be balanced or have at most three sites. A Fourier coefficient obstruction gives arbitrarily weak counterexamples for all other patterns. A marked Poisson ensemble also supplies one classical coupling of total thermal occupation laws for all cuts, with an exact multivariate determinant and Fourier inversion for its charge-vector intensity. The order classification and signed Fourier obstruction are checked in Lean for the Gaussian spectral entropy formula.
 \end{abstract}
 \noindent\textbf{Keywords:} Gaussian entanglement, R\'enyi entropy, hypergraph cuts, strong subadditivity, tripartite information, Markov loops.\\
 \textbf{MSC 2020:} 81P45, 81P40, 05C65, 60G55, 15B48.
@@ -62,7 +63,7 @@ For $A\subseteq V$, set $B=V\setminus A$, let $\rho_A$ denote the reduced densit
  \delta_R(A)=\ind\{R\cap A\ne\varnothing,\ R\cap B\ne\varnothing\},
  \qquad \lambda_R\ge0 .
 \end{equation}
-All vertices are physical sites. There are no auxiliary vertices over which to minimize. This distinction matters when comparing with hypergraph min-cuts \cite{WW}.
+All vertices are physical sites. There are no auxiliary vertices over which to minimize. This distinction matters when comparing with hypergraph min-cuts \cite{Bao,WW}.
 
 \begin{theorem}[The unique order]\label{thm:order}
 Fix a real $\alpha>0$. The following are equivalent.
@@ -132,7 +133,7 @@ The leading minors of $K$ are $1,1/3,5/18,1/18$. Thus $K$ is positive definite, 
  \spec((K^{-1})_A K_A)&(1,2)&(2,9)&(6)&(6)
 \end{array}
 \]
-Indeed the diagonal of $K^{-1}$ is $(5,6,6,5)$. The block product for $01$ differs from $I$ by rank one and has determinant $2$. For $02$ its trace is $11$ and determinant $18$. This yields
+Indeed the diagonal of $K^{-1}$ is $(5,6,6,5)$. The block product for $01$ differs from $I$ by rank one and has determinant $2$. For $02$ its trace is $11$ and determinant $18$. Because $f_\alpha(1)=0$, the positive contribution $f_\alpha(1)$ in the first cut can also be written as $-f_\alpha(1)$, balancing the comparison of triples. This yields
 \begin{equation}\label{eq:triple}
  W(S_\alpha)=2f_\alpha(2)+f_\alpha(9)-f_\alpha(1)-2f_\alpha(6).
 \end{equation}
@@ -282,8 +283,78 @@ Here $P^2=I/2$, so $I\pm P>0$ and $K^{-1}=2(I+P)$. This gives a pure Gaussian st
 Equation~\eqref{eq:T} rules out a nonnegative cut representation. This vector belongs to Sun's cone but lies outside the cone of Corollary~\ref{cor:cone}.
 \end{proof}
 
+\subsection{Exactly which signed graphs work universally?}\label{sec:pattern}
+The sign condition in \eqref{eq:sign} can be enlarged sharply if universality is taken over the magnitudes of a prescribed signed graph. Normalize the diagonal of $K$ to one by local dilations, as above; the edge sign is that of $P_{ij}=-K_{ij}$, not of $K_{ij}$. A signed graph is \emph{balanced} if every simple cycle has positive edge-sign product. Harary's classical switching theorem \cite{Harary,Zaslavsky} says equivalently that signs $\epsilon_i=\pm1$ exist for which $\epsilon_iP_{ij}\epsilon_j\ge0$ on every edge. Indeed the sign on a spanning tree can be switched to positive, and each remaining edge closes a positive fundamental cycle.
+
+For a nonempty even subset $S\subseteq V$ define the normalized Walsh coefficient of a cut profile
+\[
+ \widehat H(S)=2^{-d}\sum_{A\subseteq V}(-1)^{|A\cap S|}H(A).
+\]
+A sign pattern is realized by $P$ when all prescribed edge magnitudes are strictly positive, absent edges are zero, $P$ is real symmetric with zero diagonal, and $I-P>0$.
+
+\begin{samepage}
+\begin{theorem}[Universal signed patterns]\label{thm:patterns}
+For a finite simple signed graph the following are equivalent.
+\begin{enumerate}
+\item Every realization has a nonnegative hypergraph representation of $S_2$ on the original sites.
+\item For every realization all its nonempty even Walsh coefficients satisfy $\widehat S_2(S)\le0$.
+\item There is an $\varepsilon>0$ such that every realization with $\|P\|_{\rm op}<\varepsilon$ is cut-representable at order two.
+\item Each connected component is either balanced or has at most three vertices.
+\end{enumerate}
+The neighborhood in (3) is uniform over all magnitudes. We do not assert equivalence between Walsh nonpositivity and representability for an individual arbitrary-size matrix, or failure along every fixed-ratio ray in an unbalanced pattern.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+For a nonempty even $S$ a split hyperedge satisfies
+\begin{equation}\label{eq:walsh}
+ \widehat\delta_R(S)=-2^{1-|R|}\ind\{S\subseteq R\}.
+\end{equation}
+For $R\ne\varnothing$ write the split indicator as one minus the two confinements $R\subseteq A$ and $R\subseteq A^c$. In each confinement the character sum vanishes if there is a free vertex in $S\setminus R$ (pair assignments opposite at that vertex). Otherwise both confinements give the same sign $+1$, since $|S|$ is even, and each has $2^{d-|R|}$ assignments. The constant term has zero coefficient. If $R=\varnothing$, both sides of \eqref{eq:walsh} vanish. Thus (1) implies (2), and plainly (1) implies (3).
+
+Assume (4). Components factor independently, hence their cut profiles add. On a balanced component the sign switch $K\mapsto EKE$, $E=\diag(\epsilon_i)$, is a product of local parity unitaries and preserves every principal determinant. After switching, Perron--Frobenius and $I-P>0$ ensure $\rho(P)<1$, so the positive expansion in \eqref{eq:cross} applies. A component with at most three vertices need not be walk-summable with absolute entries. Its complementary symmetric order-two profile is nevertheless subadditive by Fischer's determinant inequality for the positive phase-space covariance $(K^{-1})_A\oplus K_A$ of each reduction \cite{AGS}; on three vertices the pair weights $(h_i+h_j-h_k)/2$ for $h_i=S_2(\{i\})$ are nonnegative and exact. Two vertices need just one nonnegative edge. This proves (1).
+
+For the converse suppose an unbalanced component has at least four vertices. It contains a negative simple cycle. First retain only the following sparse subgraph, putting all other edges temporarily to zero. All retained magnitudes equal a small $t>0$.
+\begin{itemize}
+\item For an even negative cycle of length $r\ge4$, retain that cycle and let $S$ be all $r$ cycle sites.
+\item For an odd negative cycle of length $r\ge5$, retain that cycle and let $S$ contain all but one of its sites.
+\item For a negative triangle, retain the three triangle edges and one edge from a triangle site to a fourth site. Such an edge exists by connectedness. Let $S$ be these four sites.
+\end{itemize}
+On these sparse graphs $\|P\|_{\rm op}\le\Delta t$, where $\Delta$ is the maximum degree, so small $t$ gives stable $P$ and absolute-entry matrix $|P|$. The same trace expansion as \eqref{eq:confined}--\eqref{eq:cross}, now with signed walk weights, defines absolutely summable signed $\lambda_R$; for example the absolute number of rooted walks of length $k$ is bounded by $d\Delta^k$. By \eqref{eq:walsh},
+\[
+ \widehat S_2(S)=-\sum_{R\supseteq S}2^{1-|R|}\lambda_R.
+\]
+At every vertex of a closed walk the total incident traversal count is even. On each retained unicyclic graph the edges used an odd number of times are therefore either empty or exactly its cycle: a pendant edge must be used evenly, and parity propagates around the cycle. A walk visiting $S$ connects its visited vertices; if all edge counts are even, it needs at least $2(|S|-1)$ steps, strictly greater than $r$ in the first two cases, and at least six in the last. The other walks have negative sign product. They need at least $r$ steps on a cycle, with equality only for a simple cycle traversal, and at least five on the triangle with pendant (one triangle traversal and two pendant steps). In the first two cases the $2r$ rooted orientations/starts at degree $r$ give coefficient $-t^r$ of $\lambda_R$ on the full cycle. In the last case the two orientations and five cyclic shifts of the primitive detour tour give coefficient $-t^5$ on the four-site support. Thus
+\[
+ \widehat S_2(S)=
+ \begin{cases}
+ 2^{1-r}t^r+O(t^{r+1}),&\text{cycle},\\
+ 2^{-3}t^5+O(t^6),&\text{triangle and pendant}.
+ \end{cases}
+\]
+No other walk contributes at a lower or equal degree with positive sign. For degree $p$ and leading coefficient $a_p>0$, when $\Delta t\le1/2$ the absolute higher-degree remainder is at most $d(\Delta t)^{p+1}$. In particular the coefficient is strictly positive when $t<\min\{1/(2\Delta),a_p/(2d\Delta^{p+1})\}$.
+
+Restore every omitted edge of the prescribed graph with its required sign and sufficiently small strictly positive magnitude. Positivity of $I-P$ and the strict positive Walsh coefficient persist by continuity of principal determinants on the positive definite cone. Such examples have arbitrarily small operator norm; the obstruction is open in the realization domain. They violate both (2) and (3). This proves the equivalence.
+\end{proof}
+
+\paragraph{Two useful distinctions.}
+Diagonal congruences by positive dilations preserve the determinant ratios as the factors cancel between the complementary blocks and the full matrix. The attractive Gaussian graphical-model literature studies absolute walk summability and frustration \cite{MJW,FLS}. Every nonfrustrated graph can be switched to an attractive one, whereas Theorem~\ref{thm:patterns} concerns the stronger, different constraint of representing \emph{all} subsystem cut entropies with one nonnegative family of supports. The determinant entropy here is also exactly the classical Gaussian Shannon mutual information of the bipartition for covariance $K^{-1}$: Jacobi's complementary minor identity in the usual Gaussian mutual-information formula gives \eqref{eq:cross}. There is no extra factor one-half relative to that classical mutual information.
+
+On four sites, for a complementary symmetric, normalized, strongly subadditive profile, $T$ from \eqref{eq:T} is not only necessary but sufficient. Give the full support weight $T$ and the six pairs weights $(h_i+h_j-h_{ij}-T)/2$, with $h_i=H(\{i\})$ and $h_{ij}=H(\{i,j\})$. The latter are nonnegative by strong subadditivity: upon using complementary symmetry the numerator becomes $h_{ik}+h_{jk}-h_k-h_l$ for the complementary pair $k,l$. Direct summation recovers the singles and the pair cuts, hence all cuts. In particular take the uniformly negative graph $P=-t(\ind\ind^\top-I)$ on four sites, $0<t<1$. Its $I-P$ is positive definite and unbalanced. The singleton and pair entropies are respectively
+\[
+ h_1=\tfrac12\log\frac{1+2t}{(1-t)(1+3t)},\qquad
+ h_2=\tfrac12\log\frac{(1+t)^2}{(1-t)(1+3t)}.
+\]
+The pair weight $h_2-h_1$ is nonnegative, and the full-support weight $T=4h_1-3h_2>0$, since
+\[
+ (1+2t)^4-(1+t)^6(1-t)(1+3t)=6t^4+24t^5+32t^6+16t^7+3t^8.
+\]
+Thus this particular unbalanced realization is always representable, despite its sign pattern not working universally.
+
+\paragraph{Strict positivity in the attractive class.}
+For $|R|\ge2$, the canonical loop weight $\lambda_R$ in \eqref{eq:cross} is positive exactly when the induced positive-edge graph on $R$ is connected. One direction follows because a nonzero walk visiting exactly $R$ provides connectivity; conversely a spanning tree on $R$ can be traversed in a closed walk using each tree edge twice, with positive product. For a partition into four groups, use the same four-site combination $T$ after grouping sites. Each support contributes one precisely when it intersects all four groups, by the split-indicator table in Section~\ref{sec:four}. Therefore the corresponding tripartite information is strictly positive exactly when some connected component meets all four groups. This is a statement about canonical positive loop weights and the cut profile, not a unique hyperedge decomposition. If a balanced component contains at least four sites, choosing any four-element $S$ in that component makes $\widehat S_2(S)<0$ by \eqref{eq:walsh}, since that component itself has positive loop weight. Every ordinary graph cut on the original sites, even with signed edge weights, has zero Walsh coefficient on such a set, so no ordinary graph cut represents this profile.
+
 \section{Step marks and the entire occupation law}\label{sec:marked}
-Return to an admissible $P$, so the walk weights are nonnegative. Give every occurrence of every step an independent fair bit $b_a$, sampled once for all cuts. Define the integer
+Return to the attractive, unit-diagonal canonical precision $K=I-P$, with admissible entrywise nonnegative $P$, so the walk weights are nonnegative. Give every occurrence of every step an independent fair bit $b_a\in\{0,1\}$, sampled once for all cuts. Define the integer
 \[
  Q_A(\gamma)=\sum_{a=1}^k b_a\big(\ind_A(i_a)-\ind_A(i_{a+1})\big)
 \]
@@ -345,7 +416,7 @@ A consequence of the coupling is that for disjoint $A,B$, almost surely
 \[
  |F(A)-F(B)|\le F(A\cup B)\le F(A)+F(B),
 \]
-because the signed charge is additive on disjoint sets. As another check, at $n=2$ every crossing loop has odd charge with probability $1/2$, giving \eqref{eq:rank} after duplication. At $n=3$ the scalar equality $(1+n_j)^3-n_j^3=(1+3y_j)/4$ yields the particularly short identity
+because the signed charge is additive on disjoint sets. Taking expectations, the mean total thermal occupations $\overline N(A)=\sum_j r_j/(1-r_j)$ satisfy the same triangle and reverse-triangle bounds (use $|\E X|\le\E|X|$). As another check, at $n=2$ every crossing loop has odd charge with probability $1/2$, giving \eqref{eq:rank} after duplication. At $n=3$ the scalar equality $(1+n_j)^3-n_j^3=(1+3y_j)/4$ yields the particularly short identity
 \begin{equation}\label{eq:three}
              \tr\rho_A^3=\frac{\det K}{\det K_{1/2}}.
 \end{equation}
@@ -360,6 +431,49 @@ Indeed $p_c(0)=\sqrt{\det K_c}$ by \eqref{eq:confined}. By \eqref{eq:twist} the 
 
 \paragraph{Relation to charge statistics.}
 Le Jan's determinant identity for weighted traversals \cite[Lemma 3.1]{LJ} gives the signed generating function in \eqref{eq:twist}. Related twisted determinants occur in \cite{CLR}. For complex bosons, Capizzi, Murciano and Calabrese \cite[Eqs.~(3.9)--(3.13)]{CMC} obtain the corresponding determinant and extract spectral data from charge statistics. Here the step marks are auxiliary random variables. Retaining the magnitude on each separate loop gives the positive intensities \eqref{eq:charge} and the simultaneous coupling. The classification in Theorem~\ref{thm:order} concerns the much more restrictive rule of counting one per split support.
+
+\subsection{The complete site-charge law}\label{sec:multicharge}
+The same marks determine an integer vector $q\in\Z^d$ by
+\[
+ q_i(\gamma)=\sum_a b_a(\ind\{i_a=i\}-\ind\{i_{a+1}=i\}),\qquad
+ \sum_i q_i=0.
+\]
+Thus $Q_A=\sum_{i\in A}q_i$. Let $\nu(q)$ denote the finite marked-loop intensity at this vector. Complementing every mark reverses $q$, so $\nu(q)=\nu(-q)$.
+
+\begin{theorem}[Multivariate marked coupling]\label{thm:multicharge}
+For arbitrary site phases $\theta\in\R^d$, put $D_\theta=\diag(e^{i\theta_i})$ and
+$K_\theta=I-(P_{ij}\cos((\theta_i-\theta_j)/2))_{ij}$. The charge-vector intensity has the exact determinant exponent
+\begin{equation}\label{eq:multiphase}
+ \boxed{\displaystyle
+ \Psi(\theta)=\sum_q\nu(q)(1-e^{i\theta\cdot q})
+ =\tfrac12\log\frac{\det K_\theta}{\det K}
+ =\tfrac12\log\frac{\det((K+D_\theta K D_\theta^*)/2)}{\det K}.}
+\end{equation}
+For $q\ne0$ this inverts as
+\[
+ \nu(q)=-(2\pi)^{-d}\int_{[0,2\pi]^d}\Psi(\theta)e^{-i\theta\cdot q}\,d\theta.
+\]
+For any finite collection of cuts $A_1,\ldots,A_s$, writing $h_l(q)=|\sum_{i\in A_l}q_i|$, the common coupling has joint generating function
+\begin{equation}\label{eq:jointF}
+ \E\prod_l z_l^{F(A_l)}
+ =\exp\!\left\{\sum_{q\ne0}\nu(q)
+ \left(\prod_l z_l^{h_l(q)}-1\right)\right\},\qquad 0\le z_l\le1,
+\end{equation}
+where $0^0=1$. All mixed cumulants of positive orders of these $F$ variables are nonnegative.
+\end{theorem}
+\begin{proof}
+For a fixed walk, average $e^{i\theta\cdot q}$ over its fair independent marks. This gives the product of $(1+e^{i(\theta_{i_a}-\theta_{i_{a+1}})})/2$ over steps. The phase factors telescope around the closed walk, leaving the product of cosines. Since $|P_{ij}\cos((\theta_i-\theta_j)/2)|\le P_{ij}$, the twisted symmetric matrix has spectral radius bounded by $\rho(P)<1$ (bound its quadratic form in absolute value by that of $P$ on absolute vectors). The trace expansion, with absolute convergence supplied by the original finite positive intensity, gives the first determinant in \eqref{eq:multiphase}. Conjugation by $\diag(e^{i\theta_i/2})$ gives the second. In particular the exponent is periodic on the site torus. Absolute summability of $\nu$ permits termwise Fourier inversion; its constant coefficient is $\sum_{q\ne0}\nu(q)$, not the unobservable zero-vector intensity. Because $\sum_i q_i=0$, for $d\ge1$ one may fix $\theta_{d-1}=0$ and integrate only the other $d-1$ coordinates, replacing $(2\pi)^{-d}$ by $(2\pi)^{-(d-1)}$ and using entries $q_0,\ldots,q_{d-2}$; the last is determined by their sum.
+
+Group the marked Poisson counts by $q$. Independence and finiteness of the total intensity give \eqref{eq:jointF}. The total intensity from length $k$ is $\tr(P^k)/(2k)\le d\rho(P)^k/(2k)$ and every $h_l(q)\le k/2$, since the number of crossings in each direction agrees and only one direction can contribute to the largest absolute marked charge. Thus the moment generating series is analytic at least for $\sum_l|t_l|<-2\log\rho(P)$ when $\rho(P)>0$ (the zero matrix is trivial). Mixed derivatives of its logarithm yield exactly $\sum_q\nu(q)\prod_l h_l(q)^{a_l}$ for positive total order $\sum_l a_l$, hence the cumulant sign. In particular $\operatorname{Cov}(F(A),F(B))\ge0$.
+\end{proof}
+Our derivation uses the loop trace and marking identities directly, independently of the reconstruction theorem. The signed charge vector and determinant in \eqref{eq:multiphase} are already obtained in the two-copy paper \cite[Sec.~4]{TwoCopy}, using double the present intensity and the signed sum. We recall the identity here to derive the nonzero single-loop charge-vector intensities by Fourier inversion, hence the full specified absolute-before-sum joint law rather than only its single-cut marginals. It is not necessarily an efficient high-dimensional numerical algorithm. Setting $\theta_i=\theta\ind_A(i)$ recovers \eqref{eq:twist}. The determinant/twisted Fourier technique has clear precursors in Le Jan's reconstruction of loop currents \cite{LJ,CLR}; the specific object here is the Bernoulli-marked divergence vector whose per-loop absolute cut charges couple Gaussian thermal occupation totals. This is a classical coupling, not joint quantum measurement statistics.
+
+\paragraph{Signed charge covariance.}
+For the signed total $Z=\sum_{\gamma\in\mathcal L}q(\gamma)$ (different from taking absolute values before summation), its characteristic function is $e^{-\Psi(\theta)}$. Put $G=K^{-1}$ and let $L_W$ denote the ordinary weighted graph Laplacian with edge weights $W_{ij}=P_{ij}G_{ij}$ for $i\ne j$. Then
+\[
+ \operatorname{Cov} Z=\tfrac14 L_W .
+\]
+Indeed $K_\theta=K+(P_{ij}(\theta_i-\theta_j)^2/8)_{ij}+O(\|\theta\|^4)$; differentiability of log determinant gives $\Psi(\theta)=\tfrac18\sum_{i<j}P_{ij}G_{ij}(\theta_i-\theta_j)^2+O(\|\theta\|^4)$. The mean vanishes by symmetry and the Hessian is the covariance. Each nonzero edge has $G_{ij}>0$ by the nonnegative Neumann series, so signed charge covariance identifies the positive support and its edge products. The prior reconstruction-and-realization theorem \cite[Theorem~1.1]{TwoCopy} identifies the canonical $K$ from these products. The covariance of the measured two-copy integer law there is twice that of the present half-intensity classical signed sum. This is not a new inverse theorem, nor a laboratory measurement of individual absolute loop charges.
 
 \section{Verification and scope}\label{sec:scope}
 The accompanying Lean development uses a single spectral definition \eqref{eq:entropy}, with cuts enumerated by injections. In particular, it derives the order-two determinant formula from that definition. The hypotheses in the order classification concern only real matrices and the order. No entropy inequalities are assumed.
@@ -382,14 +496,23 @@ Lean declaration & Statement checked\\
 \bottomrule
 \end{tabular}
 \end{center}
-All 24 modules were checked with Lean 4.34.1 and a pinned Mathlib revision. The reported top-level dependencies are propositional extensionality, classical choice and the quotient axiom. The formal classification concerns the spectral formula for admissible $P$. The physical interpretation via Gaussian normal modes, local dilations, minimality below four sites, closure of the cone, tensor rank interpretation and the marked-loop and general integer-moment arguments are outside the formal development.
+The 24 original modules were freshly compiled with Lean 4.34.1 and the pinned Mathlib revision, warning-as-error, with four native kernel leaf replays. The 20 additive modules were likewise freshly compiled against those exact rebuilt baseline objects, followed by native kernel replay of each module. The first six, \texttt{SignedWalkExpansion}, \texttt{CutWalsh}, \texttt{WalshLeading}, \texttt{SmallSignedStable}, \texttt{ExactSignedWitness}, and \texttt{MarkedPhase}, check the signed support expansion, exact general even Walsh identity (unnormalized), geometric tail and dominating leading obstruction, exact rational triangle-pendant and pentagon witnesses, and finite fair mark identity. The eight graph modules \texttt{ClosedWalkParity}, \texttt{CycleParity}, \texttt{RootedGraphBridge}, \texttt{ActualWalkLeading}, \texttt{RestoreEdges}, \texttt{CycleNonEven}, \texttt{RestorePattern}, and \texttt{MatrixCycleLeading} check actual repeated matrix-support walks, closed incidence parity, leaf and degree-two parity, both even and odd traversal length bounds, sign for one negative edge, conditional leading-layer extraction continuity and actual prescribed small disjoint-support perturbation preserving the determinant Walsh obstruction, and the actual conditional signed-cycle walk length and sign. Three marked modules, \texttt{MarkedTransfer}, \texttt{MarkedWalk}, and \texttt{MarkedLogLaw}, check entrywise-dominated transfer stability, the equality of the marked actual rooted path characteristic with its phase-twisted product, and the full compensated rooted characteristic series equal to the log determinant ratio. The last three, \texttt{MarkedFourier}, \texttt{MarkedChargeVector}, and \texttt{MarkedIntensity}, check the exact normalized Haar coefficient inversion for absolutely summable integer-vector intensities, the actual integer charge vector and its phase pairing, and the finite total mass of the actual countable marked atom intensity grouped by charge. Our phase increments are reversed in the code, which leaves the fair-mark average unchanged. The source and logs give the exact theorem signatures, assumptions, hashes and replay commands; printed principal declarations depend only on propositional extensionality, classical choice and the quotient axiom, not on \texttt{Lean.ofReduceBool} or admitted proofs. The checks concern the real, zero-$qp$, one-mode-per-site spectral model. The graph selection, embedding, switching and full classification, small-component and four-site sufficiency, strict connectivity criterion, physical Gaussian normal-mode interpretation, cone closure, tensor rank interpretation, compound-Poisson probability construction, the assembly from grouped marked charges and real phase coordinates to the determinant on the torus, and integer-moment arguments remain written proofs, not a claim of complete Lean verification.
 
-Independent numerical checks cover both paths and the signed four-cycle. They also compare the integer-moment formula with normal-mode products on all 32 cuts of a five-site example for orders two through eleven, and test \eqref{eq:charge} by enumerating $128\,156$ rooted walks of length at most 22 on a four-site path.
+Independent numerical checks cover both paths and the signed four-cycle. The revision adds thirteen exact rational determinant-Walsh sign tests (negative cycles of lengths four through ten and the negative triangle with pendant, including restored omitted edges); these are finite checks, not the general graph theorem. They also compare the integer-moment formula with normal-mode products on all 32 cuts of a five-site example for orders two through eleven, and test \eqref{eq:charge} by enumerating $128\,156$ rooted walks of length at most 22 on a four-site path.
 
-\paragraph{Status.}
-The proposed contributions are the order classification with explicit analytic witnesses and the coupling by absolute charges. Priority remains open. OpenAI Codex assisted with the research, proofs, Lean formalization, numerical checks and drafting. This preprint has not been peer reviewed.
+\begin{samepage}
+\paragraph{Status (revision 24 December 2026).}
+The contributions are the order classification, signed-pattern classification and marked charge-vector coupling. Related prior work is cited at the relevant statements. Targeted literature searches found no identical signed-pattern criterion, but cannot establish historical priority. The author contributed to problem selection, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This preprint has not been peer reviewed.
+\end{samepage}
 
 \begin{thebibliography}{99}\small
+\bibitem{Bao} N. Bao, N. Cheng, S. Hern\'andez-Cuenca and V. P. Su, The quantum entropy cone of hypergraphs, \emph{SciPost Phys.} \textbf{9} (2020), 067, \arxiv{2002.05317}.
+\bibitem{Harary} F. Harary, \href{https://doi.org/10.1307/mmj/1028989917}{On the notion of balance of a signed graph}, \emph{Michigan Math. J.} \textbf{2} (1953--54), 143--146.
+\bibitem{Zaslavsky} T. Zaslavsky, \href{https://doi.org/10.1016/0166-218X(82)90033-6}{Signed graphs}, \emph{Discrete Appl. Math.} \textbf{4} (1982), 47--74.
+\bibitem{MJW} D. M. Malioutov, J. K. Johnson and A. S. Willsky, \href{https://www.jmlr.org/papers/volume7/malioutov06a/malioutov06a.pdf}{Walk-sums and belief propagation in Gaussian graphical models}, \emph{J. Mach. Learn. Res.} \textbf{7} (2006), 2031--2064.
+\bibitem{FLS} S. Fallat, S. Lauritzen, K. Sadeghi, C. Uhler, N. Wermuth and P. Zwiernik, Total positivity in Markov structures, \emph{Ann. Statist.} \textbf{45} (2017), 1152--1184, \arxiv{1510.01290}.
+\bibitem{AGS} G. Adesso, D. Girolami and A. Serafini, \href{https://doi.org/10.1103/PhysRevLett.109.190502}{Measuring Gaussian quantum information and correlations using the R\'enyi entropy of order 2}, \emph{Phys. Rev. Lett.} \textbf{109} (2012), 190502.
+\bibitem{TwoCopy} A. R. Motavalli, \href{https://github.com/alirezmota-zo/gaussian-two-copy/blob/main/two_copy.tex}{Recovering Gaussian entanglement from two-copy fluctuations}, unrefereed preprint (22 December 2026).
 \bibitem{PE} I. Peschel and V. Eisler, Reduced density matrices and entanglement entropy in free lattice models, \arxiv{0906.1663}.
 \bibitem{Rubboli} R. Rubboli, B. Regula, M. Berta, L. Lami and M. Tomamichel, Entropic measures of quantum information, \arxiv{2611.08254}, Eqs.~(337)--(343).
 \bibitem{Sun} H. Sun, Which classical entropy inequalities hold for quantum states? A five-party counterexample and the pure Gaussian cone, \arxiv{2612.03820}.
