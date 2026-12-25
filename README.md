@@ -1,7 +1,7 @@
 # Gaussian entanglement as a hypergraph cut
 
 **The unique role of Rényi order two**  
-Ali Reza Motavalli · Independent researcher · 24 December 2026 · Unrefereed preprint v2.0.0.
+Ali Reza Motavalli · Independent researcher · 24 December 2026 · Unrefereed preprint.
 
 [Preprint PDF](renyi_cuts.pdf) · [LaTeX source](renyi_cuts.tex) · [Complete reproducibility archive](renyi_cuts_reproducibility.zip) · [Verification scope](VERIFICATION.md) · [Prior work](NOVELTY.md) · [ORCID](https://orcid.org/0009-0002-7640-125X)
 
